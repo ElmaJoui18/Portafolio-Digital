@@ -4,7 +4,7 @@ Portafolio personal de Elma Joui: proyectos, habilidades, trayectoria y bitácor
 
 ## Ver en línea
 
-https://ElmaJoui18.github.io/portafolio-digital/
+https://ElmaJoui18.github.io/Portafolio-Digital/
 
 ## Estructura
 
