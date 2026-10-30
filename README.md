@@ -16,7 +16,7 @@ https://ElmaJoui18.github.io/Portafolio-Digital/
 
 ## Publicar en GitHub Pages
 
-1. Crear el repositorio `portafolio-digital` en GitHub (público, sin README inicial).
-2. Ejecutar: `git push -u origin main`
-3. En GitHub: Settings → Pages → Source: Deploy from a branch → Branch: `main` → Folder: `/ (root)`.
+1. El repositorio ya está creado en GitHub.
+2. Asegurar que los archivos estén en la raíz del repositorio (no en una subcarpeta).
+3. En GitHub: Settings → Pages → Source: Deploy from a branch → Branch `main` → Folder `/ (root)`.
 4. Abrir la URL pública.
