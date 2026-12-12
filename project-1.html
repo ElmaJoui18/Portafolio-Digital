@@ -1,16 +1,39 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Detalle del Proyecto 1 del portafolio digital.">
-    <meta name="theme-color" content="#0b0f19">
-    <title>Proyecto 1 | Portafolio Digital</title>
+    <meta name="description" content="Descripción, tecnologías, capturas, video y bitácora de Space Invaders: Neo Version, proyecto académico de Denys Alexander Pérez Gálvez.">
+    <meta name="theme-color" content="#151515">
+    <meta property="og:title" content="Space Invaders: Neo Version | Portafolio Digital">
+    <meta property="og:description" content="Detalle del desarrollo académico de Space Invaders: Neo Version, con capturas, video y bitácora.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://elmajoui18.github.io/portafolio-digital/assets/captura-juego-1.webp">
+    <meta property="og:url" content="https://elmajoui18.github.io/portafolio-digital/project-1.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://elmajoui18.github.io/portafolio-digital/project-1.html">
+    <title>Space Invaders: Neo Version | Portafolio Digital</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <script>
+        (() => {
+            let theme;
+            try {
+                theme = localStorage.getItem('theme');
+            } catch {
+                theme = null;
+            }
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.classList.add('js');
+            document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#fff8e8' : '#151515';
+        })();
+    </script>
 </head>
 <body>
 
@@ -18,32 +41,32 @@
 
     <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
         <div class="sidebar-header">
-            <a href="index.html#hero" class="logo">&lt;Dev /&gt;</a>
-            <button class="sidebar-close" id="sidebarClose" aria-label="Cerrar menú" aria-expanded="false" type="button">
+            <a href="index.html#inicio" class="logo">&lt;Dev /&gt;</a>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Cerrar menú" type="button">
                 <span aria-hidden="true">&times;</span>
             </button>
         </div>
-        <nav class="sidebar-nav">
+        <nav class="sidebar-nav" aria-label="Secciones del portafolio">
             <ul class="sidebar-links">
-                <li><a href="index.html#hero">Inicio</a></li>
-                <li><a href="index.html#about">Sobre mí</a></li>
-                <li><a href="index.html#timeline">Trayectoria</a></li>
-                <li><a href="index.html#projects">Proyectos</a></li>
-                <li><a href="index.html#future">Proyectos a futuro</a></li>
-                <li><a href="index.html#thanks">Agradecimientos</a></li>
-                <li><a href="index.html#contact">Contacto</a></li>
+                <li><a href="index.html#inicio" data-section="inicio">Inicio</a></li>
+                <li><a href="index.html#sobre-mi" data-section="sobre-mi">Sobre mí</a></li>
+                <li><a href="index.html#proyectos" data-section="proyectos" aria-current="page">Proyectos</a></li>
+                <li><a href="index.html#conclusiones" data-section="conclusiones">Conclusiones</a></li>
+                <li><a href="index.html#referencias" data-section="referencias">Referencias</a></li>
+                <li><a href="index.html#metacognicion" data-section="metacognicion">Metacognición</a></li>
+                <li><a href="index.html#contacto" data-section="contacto">Contacto</a></li>
             </ul>
         </nav>
         <div class="sidebar-footer">
-            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" type="button">
+            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" aria-pressed="false" type="button">
                 <span class="theme-icon" aria-hidden="true">🌙</span>
                 <span class="theme-label">Oscuro</span>
             </button>
-            <p>&copy; <span id="year"></span> Tu Nombre</p>
+            <p>&copy; <span id="year"></span> Denys Alexander Pérez Gálvez</p>
         </div>
     </aside>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false" type="button">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-controls="sidebar" aria-expanded="false" type="button">
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
@@ -52,41 +75,139 @@
     <div class="overlay" id="overlay" aria-hidden="true"></div>
 
     <main class="main-content" id="main">
-        <section class="project-detail">
-            <a href="index.html#projects" class="back-link">&larr; Volver a proyectos</a>
-            <h1>Proyecto 1</h1>
-            <div class="detail-gallery">
-                <img src="assets/project-1.svg" alt="Captura principal del Proyecto 1" class="detail-image" loading="lazy">
-                <img src="assets/placeholder.svg" alt="Captura complementaria 1 del Proyecto 1" class="detail-image" loading="lazy">
-                <img src="assets/placeholder.svg" alt="Captura complementaria 2 del Proyecto 1" class="detail-image" loading="lazy">
-            </div>
-            <div class="detail-meta">
-                <span class="project-tags">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                </span>
-            </div>
-            <h2>Descripción</h2>
-            <p>Descripción detallada del primer proyecto. Explica el contexto, el problema que resuelve y su funcionamiento general.</p>
-            <h2>Objetivo</h2>
-            <p>Objetivo principal del proyecto y qué se buscaba lograr.</p>
-            <h2>Solución</h2>
-            <p>Cómo se implementó la solución, decisiones técnicas y herramientas utilizadas.</p>
-            <h2>Aprendizajes</h2>
-            <p>Lo aprendido durante el desarrollo y posibles mejoras futuras.</p>
-        </section>
-            <section class="devlog" data-project="project-1">
+        <article class="project-detail">
+            <a href="index.html#proyectos" class="back-link">&larr; Volver a proyectos</a>
+            <header class="project-header">
+                <h1>Space Invaders: Neo Version</h1>
+                <div class="detail-meta">
+                    <span class="project-tags">
+                        <span>Python</span>
+                        <span>Pygame</span>
+                        <span>Juego Arcade</span>
+                    </span>
+                </div>
+            </header>
+
+            <section class="project-section">
+                <h2>Descripción General</h2>
+                <p>Space Invaders: Neo Version v3.0.0D es una réplica moderna y ampliada del clásico Space Invaders, desarrollada en Python con Pygame. A diferencia del original, incorpora múltiples modos de juego, sistema de progresión persistente (mejoras, habilidades y árbol de habilidades), powerups con ranuras para guardar, jefe con múltiples fases, eventos dinámicos, efectos visuales avanzados (screen shake, hit-stop, partículas, vinieta) y herramientas integradas para captura/grabación.</p>
+                <p>El proyecto cuenta con arquitectura modular (core/, sistemas desacoplados), estado centralizado (GameState), RenderCoordinator para gestión de dibujo por estado, persistencia en JSON (progreso, puntuaciones, logros, configuración) y manejo robusto de errores. Está pensado para ejecutarse en entornos de escritorio Linux (Wayland/X11) con soporte a pantalla completa y escalado para hardware modesto.</p>
+            </section>
+
+            <section class="project-section">
+                <h2>Objetivo</h2>
+                <p>El objetivo del proyecto es desarrollar un videojuego de tipo shoot 'em up (espacial) moderno y ampliado, inspirado en Space Invaders, construido en Python con Pygame, versión 3.0.0D.</p>
+                <p>Más específicamente, se busca recrear y modernizar la experiencia clásica de Space Invaders con mecánicas contemporáneas, ofrecer múltiples modos de juego (Normal, Esquiva, Endless, Boss Rush, Time Attack y Challenge), implementar un sistema de progresión persistente (mejoras, habilidades activas y árbol de habilidades), proporcionar profundidad de combate con armas, powerups y sistema de combos, asegurar una arquitectura modular y mantenible, e incluir herramientas de desarrollo y grabación integradas. El resultado es un juego espacial completo, jugable y extensible, con progresión a largo plazo, variedad de modos y efectos visuales modernos, ejecutable en entornos Linux de escritorio (Wayland/X11) con soporte para pantalla completa y renderizado escalado para hardware modesto.</p>
+            </section>
+
+            <section class="project-section">
+                <h2>Capturas de Juego</h2>
+                <figure class="project-figure">
+                    <img src="assets/captura-juego-1.webp" alt="Captura de juego 1" width="1920" height="1080" loading="lazy" decoding="async">
+                    <figcaption>Vista en juego - Oleadas de enemigos</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img src="assets/captura-juego-2.webp" alt="Captura de juego 2" width="1920" height="1080" loading="lazy" decoding="async">
+                    <figcaption>Combate y sistema de powerups</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img src="assets/captura-juego-3.webp" alt="Captura de juego 3" width="1920" height="1080" loading="lazy" decoding="async">
+                    <figcaption>Interfaz de usuario y HUD</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img src="assets/captura-juego-4.webp" alt="Captura de juego 4" width="1920" height="1080" loading="lazy" decoding="async">
+                    <figcaption>Menú y progresión del juego</figcaption>
+                </figure>
+            </section>
+
+            <section class="project-section">
+                <h2>Tecnologías Utilizadas</h2>
+                <p><strong>Lenguaje y Motor:</strong> Python &gt;= 3.9, Pygame &gt;= 2.5 (gráficos, audio, entrada y bucle de juego).</p>
+                <p><strong>Bibliotecas:</strong> numpy (cálculos numéricos), opencv-python-headless (grabación/captura), pillow (carga de imágenes).</p>
+                <p><strong>Calidad y Pruebas:</strong> pytest, ruff, mypy, git.</p>
+                <p><strong>Persistencia:</strong> JSON (ajustes.json, progreso.json, high_scores.json, logros.json), error_log.txt con rotación.</p>
+                <p><strong>Empaquetado:</strong> PyInstaller con soporte para assets (_MEIPASS). Ejecutable en Linux (Wayland/X11) y Windows.</p>
+                <p><strong>Arquitectura:</strong> Paquete core/ (game, renderer, render_coordinator, level_manager, input_handler), sistemas modulares, entidades desacopladas, UI separada.</p>
+            </section>
+
+            <section class="project-section">
+                <h2>Aprendizajes</h2>
+                <p><strong>Estabilidad y Debugging:</strong> Importancia de inicializar todos los objetos antes de usarlos, validar estado centralizado, aplicar efectos visuales con criterio (evitando parpadeo excesivo) y usar fallbacks robustos para carga de assets.</p>
+                <p><strong>Arquitectura:</strong> Separación de responsabilidades (core vs sistemas), estado centralizado en GameState, fábricas singleton para subsistemas, renderizador y coordinador separados, y manejo robusto de errores con recuperación al menú.</p>
+                <p><strong>Rendimiento:</strong> Renderizado escalado (RENDER_SCALE) para GPU integrada, evitando operaciones costosas y optimizando el bucle a 60 FPS.</p>
+                <p><strong>Diseño de Juego:</strong> Balance de mecánicas (tope de dificultad, duraciones de powerups), compromiso entre control directo y automatización (auto_cannon), y sistema de progresión persistente.</p>
+                <p><strong>Herramientas:</strong> Uso de modo desarrollador, overlay de hitboxes, captura/ grabación, logging rotado y pruebas con pytest/ruff/mypy.</p>
+            </section>
+
+            <section class="project-section">
+                <h2>Estado Actual</h2>
+                <p><strong>Versión:</strong> 3.0.0D | <strong>Punto de entrada:</strong> main.py</p>
+                <p><strong>Entorno:</strong> Fedora KDE Plasma / Wayland con fallback X11 y modo headless</p>
+                <p><strong>Calidad:</strong> pytest (suite pasando), ruff (linting), mypy (tipado Python 3.9)</p>
+                <p><strong>Próximos pasos:</strong> Documentar formalmente (README/AGENTS.md), balanceo de dificultad en Challenge/Boss Rush/Time Attack, revisar cobertura de pruebas.</p>
+            </section>
+
+            <section class="project-section">
+                <h2>Video Demostrativo</h2>
+                <div class="video-container">
+                    <video controls preload="metadata" poster="assets/captura-juego-1.webp">
+                        <source src="assets/video.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                </div>
+                <a class="download-item" href="assets/video.mp4" download>Descargar video demostrativo</a>
+            </section>
+            <section class="project-section devlog" data-project="space-invaders">
                 <h2>Bitácora</h2>
-                <p class="devlog-intro">Mis notas personales y reflexiones durante el desarrollo.</p>
-                <div class="devlog-entries" id="devlogEntries"></div>
+                <p class="devlog-intro">Registro cronológico de hitos, correcciones y decisiones de diseño durante el desarrollo. Las notas nuevas se guardan solo en este navegador.</p>
+                <div class="devlog-entries" id="devlogEntries">
+                    <div class="devlog-entry">
+                        <span class="entry-date">2026-09-11</span>
+                        <p class="entry-text">Disparo intercalado del cañón automático: los cañones laterales disparan mini-misiles de forma intercalada (derecho e izquierdo escalonados).</p>
+                    </div>
+                    <div class="devlog-entry">
+                        <span class="entry-date">2026-10-27</span>
+                        <p class="entry-text">Consolidación de powerups: unificación a un solo tipo por categoría (escudo, motor_supercharged, speed_boost). Eliminación de sprites duplicados.</p>
+                    </div>
+                    <div class="devlog-entry">
+                        <span class="entry-date">2026-10-27</span>
+                        <p class="entry-text">Corrección: inicialización de parallax_starfield en Game.__init__ antes de su uso.</p>
+                    </div>
+                    <div class="devlog-entry">
+                        <span class="entry-date">2026-10-27</span>
+                        <p class="entry-text">Corrección: eliminado screen shake excesivo al disparar enemigos; conservado solo para impactos relevantes.</p>
+                    </div>
+                    <div class="devlog-entry">
+                        <span class="entry-date">2026-10-27</span>
+                        <p class="entry-text">Corrección: agregado max_difficulty_multiplier en GameState.__init__.</p>
+                    </div>
+                    <div class="devlog-entry">
+                        <span class="entry-date">2026-10-27</span>
+                        <p class="entry-text">Corrección: cambio de smoothscale() a scale() en menús para compatibilidad con fuentes.</p>
+                    </div>
+                    <div class="devlog-entry">
+                        <span class="entry-date">2026-10-27</span>
+                        <p class="entry-text">Corrección: uso de obtener_sistema_powerups() en render_coordinator.</p>
+                    </div>
+                    <div class="devlog-entry">
+                        <span class="entry-date">2026-10-27</span>
+                        <p class="entry-text">Versión 3.0.0D estable con arquitectura modular completa.</p>
+                    </div>
+                </div>
                 <form class="devlog-form" id="devlogForm">
-                    <textarea id="devlogInput" placeholder="Escribe una nota..." rows="3"></textarea>
+                    <label class="visually-hidden" for="devlogInput">Nueva nota de bitácora</label>
+                    <textarea id="devlogInput" placeholder="Escribe una nota..." rows="3" required></textarea>
                     <button type="submit" class="btn primary">Agregar nota</button>
+                    <p class="form-status" id="devlogStatus" role="status" aria-live="polite"></p>
                 </form>
             </section>
+        </article>
     </main>
 
-    <script src="js/main.js"></script>
+    <footer class="site-footer">
+        <p>Portafolio académico · Curso Herramientas Digitales · Tema 14: Protocolos para Sustentar el Portafolio</p>
+    </footer>
+
+    <script src="js/main.js" defer></script>
 </body>
 </html>

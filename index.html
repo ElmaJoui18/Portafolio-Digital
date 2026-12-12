@@ -1,228 +1,300 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portafolio digital de Tu Nombre: proyectos, habilidades, experiencia y contacto.">
-    <meta name="theme-color" content="#0b0f19">
-    <meta property="og:title" content="Tu Nombre | Portafolio Digital">
-    <meta property="og:description" content="Portafolio digital: proyectos, habilidades, experiencia y contacto.">
+    <meta name="description" content="Portafolio académico de Denys Alexander Pérez Gálvez: aprendizaje, proyectos y reflexión profesional.">
+    <meta name="theme-color" content="#151515">
+    <meta property="og:title" content="Denys Alexander Pérez Gálvez | Portafolio Digital">
+    <meta property="og:description" content="Portafolio académico: aprendizaje, proyectos y reflexión profesional.">
     <meta property="og:type" content="website">
-    <title>Tu Nombre | Portafolio Digital</title>
+    <meta property="og:image" content="https://elmajoui18.github.io/portafolio-digital/assets/captura-juego-1.webp">
+    <meta property="og:url" content="https://elmajoui18.github.io/portafolio-digital/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://elmajoui18.github.io/portafolio-digital/">
+    <title>Denys Alexander Pérez Gálvez | Portafolio Digital</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <script>
+        (() => {
+            let theme;
+            try {
+                theme = localStorage.getItem('theme');
+            } catch {
+                theme = null;
+            }
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.classList.add('js');
+            document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#fff8e8' : '#151515';
+        })();
+    </script>
 </head>
 <body>
-
-    <!-- SKIP LINK -->
     <a class="skip-link" href="#main">Saltar al contenido principal</a>
 
-    <!-- PANEL LATERAL -->
     <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
         <div class="sidebar-header">
-            <a href="#hero" class="logo">&lt;Dev /&gt;</a>
-            <button class="sidebar-close" id="sidebarClose" aria-label="Cerrar menú" aria-expanded="false">
+            <a href="#inicio" class="logo">&lt;Dev /&gt;</a>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Cerrar menú" type="button">
                 <span aria-hidden="true">&times;</span>
             </button>
         </div>
-
-        <nav class="sidebar-nav">
+        <nav class="sidebar-nav" aria-label="Secciones del portafolio">
             <ul class="sidebar-links">
-                <li><a href="#hero" data-section="hero">Inicio</a></li>
-                <li><a href="#about" data-section="about">Sobre mí</a></li>
-                <li><a href="#timeline" data-section="timeline">Trayectoria</a></li>
-                <li><a href="#projects" data-section="projects">Proyectos</a></li>
-                <li><a href="#future" data-section="future">Proyectos a futuro</a></li>
-                <li><a href="#thanks" data-section="thanks">Agradecimientos</a></li>
-                <li><a href="#contact" data-section="contact">Contacto</a></li>
+                <li><a href="#inicio" data-section="inicio" aria-current="location">Inicio</a></li>
+                <li><a href="#sobre-mi" data-section="sobre-mi">Sobre mí</a></li>
+                <li><a href="#proyectos" data-section="proyectos">Proyectos</a></li>
+                <li><a href="#conclusiones" data-section="conclusiones">Conclusiones</a></li>
+                <li><a href="#referencias" data-section="referencias">Referencias</a></li>
+                <li><a href="#metacognicion" data-section="metacognicion">Metacognición</a></li>
+                <li><a href="#contacto" data-section="contacto">Contacto</a></li>
             </ul>
         </nav>
-
         <div class="sidebar-footer">
-            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" type="button">
+            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" aria-pressed="false" type="button">
                 <span class="theme-icon" aria-hidden="true">🌙</span>
                 <span class="theme-label">Oscuro</span>
             </button>
-            <p>&copy; <span id="year"></span> Tu Nombre</p>
+            <p>&copy; <span id="year"></span> Denys Alexander Pérez Gálvez</p>
         </div>
     </aside>
 
-    <!-- BOTÓN PARA ABRIR PANEL -->
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false" type="button">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-controls="sidebar" aria-expanded="false" type="button">
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
     </button>
-
-    <!-- OVERLAY PARA MÓVIL -->
     <div class="overlay" id="overlay" aria-hidden="true"></div>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="main-content" id="main">
+    <div class="presentation-controls" id="presentationControls" aria-label="Controles de sustentación" hidden>
+        <button class="btn secondary" id="previousSection" type="button" aria-label="Sección anterior">Anterior</button>
+        <p id="presentationStatus" role="status" aria-live="polite"></p>
+        <button class="btn secondary" id="nextSection" type="button" aria-label="Sección siguiente">Siguiente</button>
+        <button class="btn primary" id="exitPresentation" type="button">Salir de sustentación</button>
+    </div>
 
-        <!-- SECCIÓN HERO -->
-        <section id="hero" class="hero-section">
-            <div class="hero-content reveal">
-                <span class="welcome">Bienvenido a mi portafolio digital</span>
-                <span class="tag">Hola, mi nombre es</span>
-                <h1>Tu Nombre</h1>
-                <h2>Desarrollador &amp; Estudiante de Ingeniería de Sistemas</h2>
-                <p>Construyo soluciones digitales con enfoque en automatización, desarrollo web y tecnología.</p>
+    <main class="main-content" id="main">
+        <section id="inicio" class="section hero-section" aria-labelledby="intro-title" data-presentation-section>
+            <header class="hero-content reveal">
+                <span class="welcome">Portafolio académico · Herramientas Digitales · Tema 14</span>
+                <span class="tag">Introducción / Presentación</span>
+                <h1 id="intro-title">Denys Alexander Pérez Gálvez</h1>
+                <p class="hero-subtitle">Estudiante de Ingeniería de Sistemas e Informática | Universidad Señor de Sipán</p>
+                <p>Este portafolio presenta una trayectoria de aprendizaje y reúne evidencias de cómo la programación, la reflexión y el uso de herramientas digitales contribuyen a mi formación profesional.</p>
                 <div class="hero-profile">
-                    <img src="assets/profile.svg" alt="Foto de perfil de Tu Nombre" width="160" height="160" loading="lazy">
+                    <img src="assets/foto-perfil.jpeg" alt="Foto de perfil de Denys Alexander Pérez Gálvez" width="400" height="400" loading="eager" decoding="async">
                 </div>
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn primary">Ver proyectos</a>
-                    <a href="#contact" class="btn secondary">Contáctame</a>
+                    <a href="#proyectos" class="btn primary">Explorar evidencias</a>
+                    <button class="btn secondary" id="startPresentation" type="button">Iniciar modo sustentación</button>
                 </div>
                 <div class="social-links">
-                    <a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
-                    <a href="https://linkedin.com/in/tu-usuario" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
-                    <a href="mailto:tu-correo@example.com" aria-label="Correo electrónico">Correo</a>
+                    <a href="https://github.com/ElmaJoui18" target="_blank" rel="noopener noreferrer" aria-label="Perfil de GitHub">GitHub</a>
+                    <a href="mailto:perezdenysalexander@gmail.com" aria-label="Enviar correo electrónico">Correo</a>
                 </div>
+            </header>
+        </section>
+
+        <section id="sobre-mi" class="section detail-section" aria-labelledby="sobre-mi-title" data-presentation-section>
+            <h2 id="sobre-mi-title">Sobre mí</h2>
+            <div class="intro-details">
+                <section class="intro-block">
+                    <h3 id="objetivo-portafolio">Objetivo del portafolio</h3>
+                    <p>Comunicar de manera organizada mi proceso de aprendizaje, respaldar mis competencias con evidencias y reflexionar sobre su aplicación en mi desarrollo académico y profesional.</p>
+                </section>
+                <div class="thesis-card" aria-labelledby="thesis-title">
+                    <span class="tag">Idea central</span>
+                    <h3 id="thesis-title">Tesis del portafolio</h3>
+                    <p>Pasé de construir un videojuego con ayuda de IA sin base de programación a poder entender, cuestionar y mejorar ese código: la reflexión y el uso crítico de herramientas digitales fueron lo que lo hizo posible.</p>
+                </div>
+                <section class="about-grid">
+                    <div class="about-text">
+                        <h3>Quién soy</h3>
+                        <p>Soy Denys Alexander Pérez Gálvez, estudiante de Ingeniería de Sistemas e Informática en la Universidad Señor de Sipán. Me caracterizo por ser entusiasta, alegre, resiliente y con gran interés por la programación y la tecnología, especialmente el hardware y el software.</p>
+                        <p>Utilizo Linux como sistema operativo de forma habitual. Disfruto aprender nuevos temas y tecnologías, así como explorar el mundo del anime, en particular los de romance. Me esfuerzo por mantener una actitud abierta, proactiva y orientada al aprendizaje continuo. Cada día me motiva seguir desarrollando mis habilidades con miras a crecer profesionalmente en el área tecnológica.</p>
+                    </div>
+                    <div class="skills-box">
+                        <h3>Tecnologías y herramientas</h3>
+                        <div class="skill-group">
+                            <h4>Lenguajes de programación</h4>
+                            <ul class="skills-list"><li>Java</li><li>Python</li></ul>
+                        </div>
+                        <div class="skill-group">
+                            <h4>Sistemas y entorno</h4>
+                            <ul class="skills-list"><li>Linux</li><li>Git &amp; GitHub</li><li>VS Code</li></ul>
+                        </div>
+                        <div class="skill-group">
+                            <h4>Herramientas digitales</h4>
+                            <ul class="skills-list"><li>Google Gemini</li><li>NotebookLM</li></ul>
+                        </div>
+                        <div class="skill-group">
+                            <h4>Asistentes de código</h4>
+                            <ul class="skills-list"><li>Claude Code</li></ul>
+                        </div>
+                        <div class="skill-group">
+                            <h4>Recursos de desarrollo</h4>
+                            <ul class="skills-list"><li>itch.io</li></ul>
+                        </div>
+                    </div>
+                </section>
+                <section class="timeline-section">
+                    <h3>Trayectoria formativa</h3>
+                    <div class="timeline">
+                        <article class="timeline-item">
+                            <div class="timeline-marker" aria-hidden="true"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">2026 - Actualidad</span>
+                                <h4>Universidad Señor de Sipán</h4>
+                                <p>Estudiante de Ingeniería de Sistemas e Informática, segundo ciclo. En esta etapa se afianza el interés por la programación, el hardware y la solución de problemas tecnológicos.</p>
+                            </div>
+                        </article>
+                        <article class="timeline-item">
+                            <div class="timeline-marker" aria-hidden="true"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">2020 - 2025</span>
+                                <h4>Educación secundaria</h4>
+                                <p>Durante la etapa secundaria, especialmente con el inicio de la pandemia en 2020, se incrementó el uso de herramientas digitales. Esto permitió desarrollar un mayor criterio, autonomía y forma de razonamiento.</p>
+                            </div>
+                        </article>
+                        <article class="timeline-item">
+                            <div class="timeline-marker" aria-hidden="true"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">2014 - 2019</span>
+                                <h4>Educación primaria</h4>
+                                <p>Etapa en la que se despertó la pasión por la tecnología y los videojuegos, sentando las bases para el interés por la informática y la programación.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
             </div>
         </section>
 
-        <!-- SECCIÓN SOBRE MÍ -->
-        <section id="about" class="about-section">
-            <h2 class="reveal">Sobre mí</h2>
-            <div class="about-grid">
-                <div class="about-text reveal">
-                    <p>Soy estudiante de segundo ciclo de Ingeniería de Sistemas e Informática. Me apasiona entender cómo funcionan los sistemas por dentro, desde la administración de entornos Linux hasta la programación y la seguridad informática.</p>
-                    <p>Disfruto automatizando tareas, configurando entornos y creando herramientas eficientes. Este portafolio recoge mis proyectos, aprendizajes y próximos pasos.</p>
-                </div>
-                <div class="skills-box reveal">
-                    <h3>Tecnologías y Herramientas</h3>
-                    <div class="skill-group">
-                        <h4>Lenguajes</h4>
-                        <ul class="skills-list">
-                            <li>Python</li>
-                            <li>JavaScript</li>
-                            <li>HTML / CSS</li>
-                            <li>Bash</li>
-                        </ul>
-                    </div>
-                    <div class="skill-group">
-                        <h4>Herramientas</h4>
-                        <ul class="skills-list">
-                            <li>Linux</li>
-                            <li>Git &amp; GitHub</li>
-                            <li>VS Code</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TRAYECTORIA -->
-        <section id="timeline" class="timeline-section">
-            <h2 class="reveal">Trayectoria</h2>
-            <div class="timeline">
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2025 - Actualidad</span>
-                        <h3>Estudiante de Ingeniería de Sistemas</h3>
-                        <p>Segundo ciclo. Formación en programación, sistemas operativos, redes y bases de datos.</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2024</span>
-                        <h3>Primeros proyectos personales</h3>
-                        <p>Automatización de tareas en Linux y scripts en Python para uso personal.</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2023</span>
-                        <h3>Inicio en programación</h3>
-                        <p>Aprendizaje de fundamentos de desarrollo web y control de versiones con Git.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECCIÓN PROYECTOS -->
-        <section id="projects" class="projects-section">
-            <h2 class="reveal">Proyectos</h2>
+        <section id="proyectos" class="section projects-section" aria-labelledby="projects-title" data-presentation-section>
+            <h2 id="projects-title">Desarrollo / Proyectos</h2>
+            <p class="section-intro">Cada proyecto funciona como evidencia de aprendizaje y se interpreta en relación con la tesis central del portafolio.</p>
             <div class="projects-grid">
-                <article class="project-card reveal">
-                    <img src="assets/project-1.svg" alt="Vista previa del Proyecto 1" class="project-image" loading="lazy">
-                    <h3>Proyecto 1</h3>
-                    <p>Descripción breve del primer proyecto. Explica el objetivo, funcionalidad o problema que resuelve.</p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="project-1.html">Ver detalle</a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal">
-                    <img src="assets/project-2.svg" alt="Vista previa del Proyecto 2" class="project-image" loading="lazy">
-                    <h3>Proyecto 2</h3>
-                    <p>Descripción breve del segundo proyecto. Destaca las principales características o aprendizajes.</p>
-                    <div class="project-tags">
-                        <span>Python</span>
-                        <span>Automatización</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="project-2.html">Ver detalle</a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal">
-                    <img src="assets/project-3.svg" alt="Vista previa del Proyecto 3" class="project-image" loading="lazy">
-                    <h3>Proyecto 3</h3>
-                    <p>Descripción breve del tercer proyecto. Indica su propósito o tecnologías implementadas.</p>
-                    <div class="project-tags">
-                        <span>Linux</span>
-                        <span>Bash</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="project-3.html">Ver detalle</a>
-                    </div>
+                <article class="project-card evidence-card">
+                    <img src="assets/captura-juego-1.webp" alt="Vista previa del videojuego Space Invaders: Neo Version" class="project-image" width="1920" height="1080" loading="lazy" decoding="async">
+                    <h3>Space Invaders: Neo Version</h3>
+                    <p class="project-summary">Videojuego arcade desarrollado en Python con Pygame, con modos de juego, progresión persistente, jefe por fases y arquitectura modular.</p>
+                    <dl class="evidence-fields">
+                        <div><dt>Contexto</dt><dd>Proyecto de desarrollo de un videojuego de escritorio que actualiza la experiencia clásica de Space Invaders y funciona en entornos Linux.</dd></div>
+                        <div><dt>Mi rol</dt><dd>Desarrollé el proyecto en mi primer ciclo, sin base previa de programación, usando IA generativa (Gemini y Claude) como asistente en VS Code. Mi trabajo fue definir qué debía hacer cada sistema, probar los resultados, detectar fallos y pedir correcciones, y entender el funcionamiento de cada segmento. <!-- BORRADOR: revisar -->También utilicé assets de itch.io como recursos del proyecto.</dd></div>
+                        <div><dt>Desafíos</dt><dd>Entender código que yo no habría podido escribir solo, y validar que cada cambio propuesto por la IA funcionara y no rompiera otra parte del juego.</dd></div>
+                        <div><dt>Solución</dt><dd>Explicaba el código segmento por segmento, probaba cada cambio, registraba las correcciones en la bitácora y cuestionaba lo que no entendía antes de aceptarlo.</dd></div>
+                        <div><dt>Resultados</dt><dd>Versión 3.0.0D con arquitectura modular; el proyecto documenta pruebas con pytest, análisis con Ruff y verificación de tipos con mypy.</dd></div>
+                        <div class="thesis-evidence"><dt>Cómo respalda mi tesis</dt><dd>Este proyecto muestra la diferencia entre generar código y aprender de él. Como lo hice con IA y casi sin base, solo pude avanzar reflexionando: analizar si una idea tenía sentido, explicarme (incluso a mi peluche) qué hacía cada parte y detectar errores como la inicialización de parallax_starfield o el screen shake excesivo. Hoy, con una base en Java, puedo leer ese código con más criterio.</dd></div>
+                        <div><dt>Fuente o autor de respaldo (opcional)</dt><dd><!-- TODO -->¡No aplica!</dd></div>
+                    </dl>
+                    <div class="project-tags" aria-label="Tecnologías utilizadas"><span>Python</span><span>Pygame</span><span>pytest</span><span>Linux</span></div>
+                    <div class="project-links"><a href="project-1.html">Consultar detalle, capturas y bitácora del proyecto</a></div>
                 </article>
             </div>
         </section>
 
-        <!-- PROYECTOS A FUTURO -->
-        <section id="future" class="detail-section">
-            <h2 class="reveal">Proyectos a futuro</h2>
-            <ul class="future-list reveal">
-                <li>Aplicación web full-stack con autenticación.</li>
-                <li>Herramienta de automatización en Python con interfaz gráfica.</li>
-                <li>Blog técnico sobre Linux, ciberseguridad y desarrollo.</li>
+        <section id="conclusiones" class="section detail-section conclusion-section" aria-labelledby="conclusion-title" data-presentation-section>
+            <h2 id="conclusion-title">Conclusiones</h2>
+            <h3>Reflexión sobre mi proyecto</h3>
+            <div class="reflection-grid">
+                <article class="reflection-card">
+                    <h4>Aprendizajes</h4>
+                    <p>El desarrollo del videojuego fortaleció mis conocimientos sobre modularidad, depuración, rendimiento y pruebas. También comprendí la importancia de registrar decisiones y validar el comportamiento de cada sistema.</p>
+                </article>
+                <article class="reflection-card">
+                    <h4>Crecimiento personal</h4>
+                    <p>La experiencia me permitió practicar la perseverancia ante errores complejos y trabajar con mayor autonomía, criterio y disposición para revisar mis propias decisiones.</p>
+                </article>
+                <article class="reflection-card">
+                    <h4>Próximos pasos</h4>
+                    <ul class="future-list">
+                        <li>Desarrollar o participar en videojuegos, aplicando conocimientos de programación y diseño.</li>
+                        <li>Explorar la creación de sistemas de inteligencia artificial mediante proyectos prácticos y aprendizaje progresivo.</li>
+                        <li>Documentar formalmente los proyectos y ampliar sus pruebas, cobertura y evaluación de calidad.</li>
+                    </ul>
+                </article>
+            </div>
+            <h3>Conclusiones del portafolio</h3>
+            <ol class="reference-list conclusion-list">
+                <li><!-- BORRADOR: revisar -->Para avanzar el <a href="#objetivo-portafolio">objetivo del portafolio</a> de comunicar mi proceso de aprendizaje, organicé el sitio en siete secciones que permiten recorrer presentación, formación, evidencias y reflexión.</li>
+                <li><!-- BORRADOR: revisar -->Para respaldar el <a href="#objetivo-portafolio">objetivo del portafolio</a> con evidencias, reuní Space Invaders, sus capturas, el video y la bitácora en una presentación del proyecto.</li>
+                <li><!-- BORRADOR: revisar -->Para facilitar la comunicación de mis evidencias, presenté el contenido en una interfaz responsive y conservé controles de navegación, tema claro/oscuro y etiquetas accesibles.</li>
+                <li><!-- BORRADOR: revisar -->Para mantener vigente el <a href="#objetivo-portafolio">objetivo del portafolio</a>, dejé secciones de referencias, metacognición y contacto que puedo actualizar con nuevas evidencias y reflexiones.</li>
+            </ol>
+            <h3>Plan de actualización</h3>
+            <p><!-- BORRADOR: revisar -->Me propongo revisar el portafolio al cierre de cada ciclo académico y cuando complete un proyecto relevante; en cada revisión actualizaré mis evidencias, comprobaré los enlaces y completaré las referencias y reflexiones que correspondan.</p>
+        </section>
+
+        <section id="referencias" class="section detail-section references-section" aria-labelledby="references-title" data-presentation-section>
+            <h2 id="references-title">Referencias</h2>
+            <p>Este portafolio aplica criterios de redacción académica basados en la fuente consultada (Goyes Morán et al., 2024).</p>
+            <p><!-- BORRADOR: revisar -->Para orientar esta selección, consulto trabajos sobre portafolios digitales en contextos de tesis académica, formación en enfermería, técnicas de estudio y hábitos de estudio (Cervera Vallejos et al., 2022; Marino et al., 2021; Pérez Pino et al., 2023).</p>
+            <ul class="reference-list">
+                <li>Cervera Vallejos, M. F., Díaz Manchay, R. J., Rodríguez Cruz, L. D., Guerrero Quiroz, E. S., &amp; Saavedra Covarrubia, M. E. (2022). Experiencias de estudiantes de enfermería en el uso del portafolio digital en la tesis académica. <em>Revista Cubana de Enfermería, 38</em>(4). <a href="http://scielo.sld.cu/scielo.php?pid=S0864-03192022000400003&amp;script=sci_arttext" target="_blank" rel="noopener noreferrer">http://scielo.sld.cu/scielo.php?pid=S0864-03192022000400003&amp;script=sci_arttext</a></li>
+                <li>Goyes Morán, A. C., Páez-Martínez, F., &amp; Vásquez Rodríguez, R. M. (2024). <em>Protocolos para la redacción de textos académicos</em>. Universidad de La Salle.</li>
+                <!-- TODO -->
+                <li>Marino, I. G., Alfaro, M. V., &amp; Apablaza, C. G. C. (2021). Portafolio digital mediante Google Sites: experiencia en un curso de técnicas y metodologías de estudio de la carrera de Derecho. [PENDIENTE: revista, volumen y enlace].</li>
+                <li>Pérez Pino, M. T., Gilbert Delgado, R. del P., &amp; Granda Dihigo, A. (2023). Portafolio digital para incentivar hábitos de estudio: Metodología de la Investigación, Ingeniería en ciencias informáticas. <em>Revista Cubana de Educación Superior, 42</em>(Especial 3), 142–157. <a href="https://revistas.uh.cu/rces/article/view/8498" target="_blank" rel="noopener noreferrer">https://revistas.uh.cu/rces/article/view/8498</a></li>
+                <!-- TODO -->
+                <li>[PENDIENTE: agregar referencia verificable sobre depuración o rubber duck debugging, con autor, fecha y enlace o DOI].</li>
+                <!-- TODO -->
+                <li>[PENDIENTE: agregar referencia oficial a la documentación de Python y Pygame, con autor corporativo, fecha y enlaces].</li>
+                <!-- TODO -->
+                <li>[PENDIENTE: agregar referencia verificable sobre el ODS 4 o el uso crítico de IA en educación superior, con autor, fecha y enlace o DOI].</li>
+                <!-- TODO -->
+                <li>[PENDIENTE: agregar referencia verificable sobre evaluación de calidad de software, con autor, fecha y enlace o DOI].</li>
+                <!-- TODO -->
+                <li>[PENDIENTE: agregar referencia verificable sobre aprendizaje reflexivo o metacognición, con autor, fecha y enlace o DOI].</li>
+                <!-- TODO -->
+                <li>[PENDIENTE: agregar referencia verificable sobre portafolios digitales en educación superior, con autor, fecha y enlace o DOI].</li>
             </ul>
         </section>
 
-        <!-- AGRADECIMIENTOS -->
-        <section id="thanks" class="detail-section">
-            <h2 class="reveal">Agradecimientos</h2>
-            <p class="reveal">Gracias a las personas, comunidades y recursos que me han inspirado y apoyado en este camino. En especial a la comunidad de código abierto y a quienes comparten conocimiento de forma desinteresada.</p>
+        <section id="metacognicion" class="section detail-section metacognition-section" aria-labelledby="metacognition-title" data-presentation-section>
+            <h2 id="metacognition-title">Metacognición</h2>
+            <p class="section-intro">Registra tus respuestas para reconocer cómo aprendiste y cómo puedes transferir estos aprendizajes.</p>
+            <form class="metacognition-form">
+                <div class="response-field">
+                    <label for="reflection-learned">¿Qué aprendí?</label>
+                    <textarea id="reflection-learned" name="reflection-learned" rows="4" placeholder="[PLACEHOLDER: escribe tu respuesta]">Aprendí sobre la creación de un juego y los pasos que conlleva su desarrollo. De igual manera, aprendí sobre la estructura modular en los proyectos y su importancia. También comprendí que la reflexión es de gran ayuda.</textarea>
+                </div>
+                <div class="response-field">
+                    <label for="reflection-application">¿En qué situaciones aplicaría lo aprendido?</label>
+                    <textarea id="reflection-application" name="reflection-application" rows="4" placeholder="[PLACEHOLDER: escribe tu respuesta]">Puedo aplicarlo en todo mi ámbito laboral, ya que son herramientas que se usan en la programación. Tanto la reflexión como el uso correcto de las herramientas digitales son de gran ayuda al momento de dar vida a un proyecto.</textarea>
+                </div>
+                <div class="response-field">
+                    <label for="reflection-difficulties">¿Qué dificultades tuve?</label>
+                    <textarea id="reflection-difficulties" name="reflection-difficulties" rows="4" placeholder="[PLACEHOLDER: escribe tu respuesta]">Al principio tuve algunas dificultades al comenzar. No entendía bien parte del código y llegué a amontonar todo en un solo archivo, lo que era difícil de manejar.</textarea>
+                </div>
+                <button class="btn primary" type="submit">Guardar respuestas</button>
+                <p class="form-status" id="metacognitionStatus" role="status" aria-live="polite"></p>
+            </form>
         </section>
 
-        <!-- CONTACTO -->
-        <section id="contact" class="contact-section">
-            <h2 class="reveal">Contacto</h2>
-            <p class="reveal">¿Tienes alguna consulta o propuesta? ¡Hablemos!</p>
-            <div class="contact-links reveal">
-                <a href="mailto:tu-correo@example.com" class="btn primary">Enviar correo</a>
-                <a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer" class="btn secondary">GitHub</a>
-                <a href="https://linkedin.com/in/tu-usuario" target="_blank" rel="noopener noreferrer" class="btn secondary">LinkedIn</a>
-            </div>
+        <section id="contacto" class="section detail-section" aria-labelledby="contact-title" data-presentation-section>
+            <h2 id="contact-title">Contacto</h2>
+            <section class="intro-block">
+                <h3>Agradecimientos</h3>
+                <p>Gracias a las personas, comunidades y recursos que me han inspirado y apoyado en este camino. En especial, a la comunidad de código abierto y a quienes comparten conocimiento de forma desinteresada.</p>
+            </section>
+            <section class="contact-section">
+                <p>Para consultas académicas o profesionales, puedes comunicarte conmigo por los siguientes medios.</p>
+                <div class="contact-links">
+                    <a href="mailto:perezdenysalexander@gmail.com" class="btn primary">Enviar correo</a>
+                    <a href="https://github.com/ElmaJoui18" target="_blank" rel="noopener noreferrer" class="btn secondary">Perfil de GitHub</a>
+                </div>
+            </section>
         </section>
     </main>
+    <footer class="site-footer">
+        <p>Portafolio académico · Curso Herramientas Digitales · Tema 14: Protocolos para Sustentar el Portafolio</p>
+    </footer>
 
-    <!-- Script de JavaScript -->
-    <script src="js/main.js"></script>
+    <script src="js/main.js" defer></script>
 </body>
 </html>
